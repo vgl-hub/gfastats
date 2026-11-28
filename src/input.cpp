@@ -183,6 +183,11 @@ void Input::read(InSequences& inSequences) {
                 }
                 default: {
                     
+                    if (stream->peek() != EOF && std::string("HSLPWJCEFGOU#").find(stream->peek()) == std::string::npos) { // not a FASTA, FASTQ or GFA record
+                        fprintf(stderr, "Error: cannot detect input format (%s). FASTA should start with '>', FASTQ with '@', GFA with a record type (e.g. H, S).\n", userInput.inSequence.c_str());
+                        threadPool.join(); // stop the workers, otherwise exit() hangs
+                        exit(EXIT_FAILURE);
+                    }
                     readGFA(inSequences, userInput, stream, &bedExcludeList);
                     
                 }
