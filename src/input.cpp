@@ -99,6 +99,13 @@ void Input::read(InSequences& inSequences) {
         
         if (stream) {
             
+            int c;
+            while ((c = stream->get()) == ';' || c == '\n' || c == '\r') { // skip leading comment lines (;) and empty lines before the first record
+                if (c == ';')
+                    getline(*stream, newLine);
+            }
+            stream->unget();
+            
             switch (stream->peek()) {
                     
                 case '>': {

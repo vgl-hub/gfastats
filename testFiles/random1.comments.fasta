@@ -1,0 +1,19 @@
+;~schema: https://w3id.org/fair-bioheaders/fhr/v0.6.0
+;~genome: random1 test sequences
+;Pearson FASTA comment lines before the first record are skipped, even with a > in them
+
+>Header1 5bp sequence with no gaps and 2 lowercase bases
+CGa
+cT
+>Header2 5bp sequence with internal 1bp non-canonical gap
+CG
+AXT
+>Header3 10bp sequence with internal 4bp and 1bp terminal canonical gap
+TGANA
+TNCTN
+>Header4 15bp sequence with start 3bp canonical gap and 3 lowercase bases
+NNNTTCC
+TcgCACtC
+>Header5 15bp sequence with terminal 3bp canonical gap
+AACTCGAT
+CACGNNN
